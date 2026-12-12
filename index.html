@@ -1,963 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Kurush Digital — цифровая студия</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-
-    <style>
-        /* ===== БАЗОВЫЕ СТИЛИ ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #0A0A1A;
-            --bg-card: rgba(255, 255, 255, 0.03);
-            --text-primary: #FFFFFF;
-            --text-secondary: rgba(255, 255, 255, 0.6);
-            --border-glass: rgba(255, 255, 255, 0.06);
-            --blue: #1A73E8;
-            --purple: #9C27B0;
-            --green: #00E676;
-            --gradient-main: linear-gradient(135deg, #1A73E8 0%, #9C27B0 50%, #00E676 100%);
-            --gradient-card: linear-gradient(135deg, rgba(26, 115, 232, 0.08), rgba(156, 39, 176, 0.08));
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.5;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* ===== АНИМИРОВАННЫЙ ФОН ===== */
-        .animated-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.3;
-            will-change: transform;
-            animation: floatOrb 25s ease-in-out infinite alternate;
-        }
-
-        .orb:nth-child(1) {
-            width: 400px;
-            height: 400px;
-            background: var(--blue);
-            top: -100px;
-            left: -100px;
-        }
-
-        .orb:nth-child(2) {
-            width: 500px;
-            height: 500px;
-            background: var(--purple);
-            bottom: -150px;
-            right: -100px;
-            animation-delay: -5s;
-        }
-
-        .orb:nth-child(3) {
-            width: 300px;
-            height: 300px;
-            background: var(--green);
-            top: 50%;
-            left: 50%;
-            opacity: 0.15;
-            animation-delay: -10s;
-        }
-
-        @keyframes floatOrb {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-            33% {
-                transform: translate(60px, -80px) scale(1.1);
-            }
-            66% {
-                transform: translate(-40px, 60px) scale(0.9);
-            }
-            100% {
-                transform: translate(30px, -30px) scale(1.05);
-            }
-        }
-
-        /* ===== ШАПКА ===== */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            background: rgba(10, 10, 26, 0.75);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-glass);
-            padding: 14px 0;
-            transition: all 0.3s ease;
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 38px;
-            width: auto;
-        }
-
-        .logo-text {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: -0.5px;
-        }
-
-        .logo-text span {
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .nav-cta {
-            background: var(--gradient-main);
-            color: #fff !important;
-            padding: 10px 24px;
-            border-radius: 40px;
-            font-weight: 600 !important;
-            transition: all 0.3s ease !important;
-        }
-
-        .nav-cta:hover {
-            opacity: 0.9;
-            transform: scale(1.02);
-            color: #fff !important;
-        }
-
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 4px;
-        }
-
-        .menu-toggle span {
-            display: block;
-            width: 28px;
-            height: 2px;
-            background: var(--text-primary);
-            transition: all 0.3s ease;
-        }
-
-        /* ===== ГЕРОЙ ===== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 120px 0 60px;
-        }
-
-        .hero-content {
-            max-width: 700px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: var(--gradient-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 6px 18px;
-            border-radius: 40px;
-            font-size: 13px;
-            color: var(--green);
-            font-weight: 500;
-            margin-bottom: 24px;
-        }
-
-        .hero h1 {
-            font-size: clamp(38px, 7vw, 64px);
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -2px;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 .highlight {
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: var(--text-secondary);
-            max-width: 500px;
-            line-height: 1.7;
-            margin-bottom: 32px;
-        }
-
-        .btn-primary {
-            background: var(--gradient-main);
-            border: none;
-            padding: 14px 32px;
-            border-radius: 60px;
-            color: #fff;
-            font-weight: 600;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .btn-primary:hover {
-            opacity: 0.9;
-            transform: scale(1.02);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 14px 32px;
-            border-radius: 60px;
-            color: var(--text-primary);
-            font-weight: 600;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--blue);
-            color: var(--blue);
-        }
-
-        /* ===== АНИМАЦИЯ ПРИ СКРОЛЛЕ ===== */
-        .scroll-section {
-            padding: 100px 0;
-        }
-
-        .scroll-section .container {
-            max-width: 900px;
-        }
-
-        .scroll-step {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s ease;
-            margin-bottom: 120px;
-            text-align: center;
-        }
-
-        .scroll-step.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .scroll-step .icon {
-            font-size: 64px;
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-            margin-bottom: 16px;
-        }
-
-        .scroll-step h2 {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .scroll-step p {
-            color: var(--text-secondary);
-            font-size: 18px;
-            max-width: 500px;
-            margin: 0 auto;
-            line-height: 1.7;
-        }
-
-        .scroll-step .elements {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-
-        .scroll-step .elements .el {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            border-radius: 20px;
-            padding: 20px 28px;
-            font-weight: 600;
-            font-size: 16px;
-            transition: all 0.4s ease;
-        }
-
-        .scroll-step .elements .el i {
-            margin-right: 10px;
-            color: var(--blue);
-        }
-
-        /* ===== УСЛУГИ ===== */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-            margin-top: 40px;
-        }
-
-        .service-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            border-radius: 20px;
-            padding: 32px 24px;
-            text-align: center;
-            transition: all 0.4s ease;
-        }
-
-        .service-card:hover {
-            border-color: rgba(0, 230, 118, 0.3);
-            transform: translateY(-4px);
-        }
-
-        .service-card .icon {
-            font-size: 32px;
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-            margin-bottom: 16px;
-        }
-
-        .service-card h4 {
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .service-card p {
-            color: var(--text-secondary);
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        /* ===== ПОРТФОЛИО ===== */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .portfolio-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            border-radius: 24px;
-            overflow: hidden;
-            transition: all 0.4s ease;
-        }
-
-        .portfolio-card:hover {
-            border-color: rgba(26, 115, 232, 0.3);
-            transform: translateY(-6px);
-        }
-
-        .portfolio-card.featured {
-            grid-column: 1 / -1;
-            background: var(--gradient-card);
-        }
-
-        .portfolio-card .card-body {
-            padding: 32px 28px;
-        }
-
-        .portfolio-card .badge {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 600;
-            background: rgba(0, 230, 118, 0.15);
-            color: var(--green);
-            padding: 4px 12px;
-            border-radius: 40px;
-            margin-bottom: 12px;
-        }
-
-        .portfolio-card h3 {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .portfolio-card p {
-            color: var(--text-secondary);
-            font-size: 15px;
-            line-height: 1.7;
-            margin-bottom: 16px;
-        }
-
-        .portfolio-card .tech {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 16px;
-        }
-
-        .portfolio-card .tech span {
-            font-size: 12px;
-            background: var(--bg-primary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            color: var(--text-secondary);
-            border: 1px solid var(--border-glass);
-        }
-
-        .portfolio-card .card-link {
-            color: var(--blue);
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: gap 0.3s ease;
-        }
-
-        .portfolio-card .card-link:hover {
-            gap: 14px;
-        }
-
-        .portfolio-card .card-link.green {
-            color: var(--green);
-        }
-
-        /* ===== CTA ===== */
-        .cta-block {
-            text-align: center;
-            padding: 60px 40px;
-            background: var(--gradient-card);
-            border: 1px solid var(--border-glass);
-            border-radius: 32px;
-            margin: 60px 0;
-        }
-
-        .cta-block h2 {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .cta-block p {
-            color: var(--text-secondary);
-            font-size: 18px;
-            max-width: 500px;
-            margin: 0 auto 24px;
-        }
-
-        /* ===== ФУТЕР ===== */
-        footer {
-            border-top: 1px solid var(--border-glass);
-            padding: 40px 0 24px;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .footer-brand img {
-            height: 32px;
-            width: auto;
-        }
-
-        .footer-brand span {
-            font-size: 16px;
-            font-weight: 600;
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .footer-social {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .footer-social a {
-            color: var(--text-secondary);
-            font-size: 22px;
-            transition: all 0.3s ease;
-        }
-
-        .footer-social a:hover {
-            color: var(--text-primary);
-            transform: translateY(-2px);
-        }
-
-        .footer-social .phone {
-            font-size: 16px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .footer-social .phone:hover {
-            color: var(--text-primary);
-        }
-
-        .footer-copy {
-            text-align: center;
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-glass);
-        }
-
-        /* ===== АДАПТИВ ===== */
-        @media (max-width: 992px) {
-            .portfolio-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                background: var(--bg-primary);
-                padding: 20px;
-                border-radius: 16px;
-                border: 1px solid var(--border-glass);
-                position: absolute;
-                top: 70px;
-                right: 20px;
-                width: 220px;
-                gap: 16px;
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .hero {
-                padding: 100px 0 40px;
-                min-height: auto;
-            }
-
-            .hero h1 {
-                font-size: 32px;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            .scroll-step {
-                margin-bottom: 60px;
-            }
-
-            .scroll-step h2 {
-                font-size: 26px;
-            }
-
-            .scroll-step .elements {
-                gap: 16px;
-            }
-
-            .scroll-step .elements .el {
-                padding: 14px 20px;
-                font-size: 14px;
-            }
-
-            .footer-content {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .cta-block {
-                padding: 30px 20px;
-            }
-
-            .cta-block h2 {
-                font-size: 26px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .scroll-step .elements .el {
-                width: 100%;
-                text-align: center;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080909">
+<meta name="description" content="Kurush Digital — цифровая студия. Создаём сайты, мобильные приложения, Telegram-боты и цифровые решения для бизнеса.">
+<meta property="og:title" content="Kurush Digital — Digital Studio">
+<meta property="og:description" content="Идеи становятся цифровыми продуктами.">
+<title>Kurush Digital — Digital Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080909;--panel:#111414;--panel2:#151919;--white:#f4f5f1;--muted:#969d98;--lime:#c6ff32;--line:rgba(255,255,255,.1);--max:1240px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif;line-height:1.55;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(var(--max),calc(100% - 48px));margin:auto}.noise{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none}.ambient:before,.ambient:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.13}.ambient:before{background:#a4ff00;right:-180px;top:50px}.ambient:after{background:#526b19;left:-300px;bottom:-240px}
+header{position:fixed;z-index:20;inset:0 0 auto;background:rgba(8,9,9,.76);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;letter-spacing:-.7px}.brand img{width:43px;height:43px;object-fit:contain;border-radius:10px}.brand span{color:var(--lime)}.navlinks{display:flex;align-items:center;gap:34px;color:#c2c7c2;font-size:13px;font-weight:700}.navlinks a{transition:color .2s}.navlinks a:hover{color:var(--lime)}.navright{display:flex;align-items:center;gap:18px}.lang{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:30px}.lang button{border:0;background:transparent;color:#929a94;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer}.lang button.active{background:var(--lime);color:#10120b}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:4px;padding:14px 20px;background:var(--lime);color:#10120b;font-weight:800;font-size:12px;letter-spacing:.02em;transition:transform .25s,box-shadow .25s}.nav-cta:hover,.button:hover{transform:translateY(-3px);box-shadow:0 10px 35px #b7f52b30}.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:10px;border-radius:4px}
+.hero{position:relative;min-height:790px;padding:170px 0 100px;display:flex;align-items:center;isolation:isolate}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.eyebrow:before{content:"";width:28px;height:1px;background:var(--lime)}h1{font-size:clamp(48px,6.6vw,88px);line-height:.99;letter-spacing:-.075em;margin:25px 0 26px;font-weight:800;max-width:760px}h1 em{font-style:normal;color:var(--lime)}.hero-copy{max-width:520px;color:#a5aca6;font-size:16px;line-height:1.85}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.button-outline{display:inline-flex;align-items:center;gap:12px;padding:13px 19px;border:1px solid #ffffff30;border-radius:4px;font-size:12px;font-weight:800;transition:.25s}.button-outline:hover{border-color:var(--lime);color:var(--lime)}.hero-meta{display:flex;gap:28px;margin-top:58px;padding-top:24px;border-top:1px solid var(--line);max-width:490px}.meta-item small{display:block;color:#737c75;font-size:9px;letter-spacing:.16em;text-transform:uppercase}.meta-item strong{display:block;margin-top:6px;font-size:12px}
+.hero-art{position:relative;min-height:490px;display:grid;place-items:center}.art-ring{position:absolute;width:min(420px,90%);aspect-ratio:1;border:1px solid #ffffff16;border-radius:50%;box-shadow:0 0 90px #b8f82a0b,inset 0 0 90px #b8f82a08}.art-ring:before,.art-ring:after{content:"";position:absolute;border:1px solid #c6ff3225;border-radius:50%;inset:35px}.art-ring:after{inset:75px;border-color:#ffffff12}.logo-stage{position:relative;width:min(310px,70%);aspect-ratio:1;border-radius:32px;background:linear-gradient(145deg,#1b201b,#090b09 70%);border:1px solid #ffffff20;box-shadow:0 35px 100px #000,0 0 70px #c6ff3215;display:grid;place-items:center;transform:rotate(-7deg);animation:float 7s ease-in-out infinite}.logo-stage:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff0c;border-radius:24px}.logo-stage img{width:84%;height:84%;object-fit:contain;mix-blend-mode:screen}.orbit{position:absolute;border:1px solid #ffffff20;background:#111612;padding:12px 16px;border-radius:4px;color:#dce2d9;font-size:10px;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 12px 40px #0008}.orbit b{color:var(--lime);font-weight:800}.orbit.one{top:12%;right:0}.orbit.two{bottom:14%;left:0}.orbit.three{right:7%;bottom:5%;font-size:9px;color:#7e897f}
+.scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:#727b73;font-size:9px;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:12px}.scroll-cue:before{content:"";height:1px;width:34px;background:var(--lime)}
+.section{padding:120px 0;position:relative}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:48px}.section-kicker{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.section h2{font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.06em;margin:15px 0 0}.section-intro{max-width:360px;color:var(--muted);font-size:13px;line-height:1.8}.services{background:#0d1010;border-top:1px solid #ffffff08;border-bottom:1px solid #ffffff08}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.service{min-height:230px;padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .3s}.service:hover{background:#171d14}.service-num{color:var(--lime);font-size:10px;letter-spacing:.12em}.service-icon{width:42px;height:42px;border:1px solid #c6ff3245;color:var(--lime);display:grid;place-items:center;margin:28px 0 18px;font-size:18px}.service h3{font-size:17px;margin:0 0 9px;letter-spacing:-.03em}.service p{font-size:12px;color:var(--muted);line-height:1.8;max-width:290px;margin:0}.service-arrow{position:absolute;right:26px;top:27px;color:#677064;font-size:19px}
+.portfolio{overflow:hidden}.portfolio-top{display:flex;align-items:end;justify-content:space-between;margin-bottom:48px}.portfolio-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.project{background:#111514;border:1px solid var(--line);overflow:hidden;position:relative;min-height:440px;transition:border-color .3s,transform .3s}.project:hover{border-color:#c6ff3266;transform:translateY(-4px)}.project.wide{grid-row:span 2}.project-visual{height:245px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#283323,#111611 60%,#0a0d0b)}.project.wide .project-visual{height:340px}.project-copy{padding:25px 28px 28px}.project-label{color:var(--lime);font-size:9px;letter-spacing:.17em;text-transform:uppercase;font-weight:800}.project h3{font-size:25px;letter-spacing:-.05em;margin:9px 0}.project p{color:var(--muted);font-size:12px;line-height:1.8;max-width:520px;margin:0 0 18px}.project-link{font-size:11px;font-weight:800;color:var(--white);display:inline-flex;gap:12px;align-items:center}.project-link span{color:var(--lime);font-size:18px;transition:transform .2s}.project-link:hover span{transform:translate(4px,-4px)}
+/* CSS mockups — temporary visual placeholders, replace with real screenshots later */
+.phone{position:absolute;width:155px;height:290px;border:5px solid #252b27;border-radius:25px;background:#080d09;box-shadow:0 25px 60px #000b;top:34px;left:50%;transform:translateX(-50%) rotate(-7deg);padding:18px 10px;color:#f7f8f2}.phone:before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:48px;height:8px;border-radius:8px;background:#252b27}.phone-brand{font-size:10px;font-weight:800;margin:8px 0 18px;color:#dfff9b}.phone-hero{background:linear-gradient(135deg,#244b1e,#8dbd25);border-radius:10px;padding:13px 8px;font-size:10px;font-weight:800;min-height:76px}.phone-row{height:43px;margin-top:9px;border-radius:7px;background:#1c251d;border:1px solid #ffffff12}.phone-row:after{content:"";display:block;width:45%;height:5px;background:#7b8c73;border-radius:5px;margin:12px}.peshras-visual{background:radial-gradient(circle at 50% 40%,#34511c 0,#172315 38%,#0c110d 75%)}.peshras-visual:after{content:"PESHRAS";position:absolute;left:25px;bottom:20px;color:#d8ff7a;font-size:11px;letter-spacing:.3em;font-weight:800}.radio-visual{background:radial-gradient(circle at 50% 45%,#2b343c,#101419 70%)}.radio-disc{position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid #c6ff3266;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 70px #c6ff321c,inset 0 0 50px #c6ff3210}.radio-disc:before,.radio-disc:after{content:"";position:absolute;border:1px solid #ffffff28;border-radius:50%;inset:25px}.radio-disc:after{inset:55px}.radio-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--lime);font-size:44px}.shop-visual{background:radial-gradient(circle at 50% 30%,#55432b,#17130e 70%)}.shop-stack{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:10px}.shop-box{width:92px;height:110px;background:linear-gradient(145deg,#b58b51,#4c3420);border:1px solid #e8c88b66;box-shadow:12px 18px 30px #0009;transform:rotate(-8deg)}.shop-box:nth-child(2){transform:rotate(8deg) translateY(-15px);background:linear-gradient(145deg,#d0a86b,#694a2b)}
+.about{background:#0d1010;border-block:1px solid #ffffff08}.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:90px;align-items:center}.about-emblem{min-height:370px;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#1c2716,#0d100d 60%);border:1px solid var(--line)}.about-emblem img{width:220px;height:220px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 35px #c6ff3220)}.about-copy h2{font-size:clamp(36px,4vw,54px);line-height:1.06;letter-spacing:-.06em;margin:15px 0 22px}.about-copy p{color:var(--muted);font-size:13px;line-height:1.95}.principles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}.principle{border-top:1px solid var(--line);padding-top:14px}.principle strong{display:block;font-size:12px}.principle small{color:#858d85;font-size:10px}
+.cta{padding:110px 0}.cta-panel{position:relative;overflow:hidden;padding:70px;background:linear-gradient(115deg,#171e13,#101411 58%,#0c100d);border:1px solid #c6ff3233}.cta-panel:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #c6ff3226;border-radius:50%;right:-90px;top:-130px;box-shadow:0 0 0 35px #c6ff3207,0 0 0 75px #c6ff3205}.cta-panel h2{position:relative;z-index:1;font-size:clamp(38px,5vw,64px);line-height:1.02;letter-spacing:-.07em;max-width:720px;margin:16px 0 22px}.cta-panel p{position:relative;z-index:1;color:#a4ada2;font-size:13px;max-width:440px;margin-bottom:28px}.cta-panel .button{position:relative;z-index:1}
+footer{border-top:1px solid var(--line);padding:35px 0 25px}.footer-top{display:flex;justify-content:space-between;align-items:center;gap:24px}.footer-note{color:#747e75;font-size:10px;margin-top:22px}.socials{display:flex;gap:10px}.socials a{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);color:#c4cbc3;font-size:12px;transition:.2s}.socials a:hover{color:var(--lime);border-color:var(--lime)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-14px)}}
+@media(max-width:900px){.hero{min-height:auto;padding:145px 0 90px}.hero-grid{grid-template-columns:1fr;gap:20px}.hero-art{min-height:400px}.hero-copy{max-width:620px}.section{padding:85px 0}.service-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:35px}.portfolio-grid{grid-template-columns:1fr 1fr}.project.wide{grid-column:1/-1;grid-row:auto}.project.wide .project-visual{height:300px}}
+@media(max-width:680px){.container{width:min(100% - 34px,var(--max))}.nav{height:70px}.brand{font-size:16px}.brand img{width:37px;height:37px}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:22px 24px 26px;background:#0b0e0d;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:20px}.navlinks.open{display:flex}.nav-cta{display:none}.menu{display:block}.navright{gap:10px}.hero{padding:125px 0 70px}.hero-grid{gap:5px}h1{font-size:clamp(45px,12vw,66px);margin:20px 0}.hero-copy{font-size:14px}.hero-meta{gap:18px;margin-top:38px}.hero-art{min-height:340px}.logo-stage{width:230px}.orbit.one{right:-4px;top:7%}.orbit.two{left:-3px;bottom:10%}.orbit.three{right:0;bottom:0}.section{padding:72px 0}.section-head,.portfolio-top{display:block}.section-intro{margin-top:18px}.service-grid{grid-template-columns:1fr}.service{min-height:190px;padding:23px}.service-icon{margin:20px 0 14px}.portfolio-grid{grid-template-columns:1fr}.project,.project.wide{min-height:0}.project-visual,.project.wide .project-visual{height:260px}.project-copy{padding:22px}.about-grid{grid-template-columns:1fr;gap:30px}.about-emblem{min-height:280px}.about-emblem img{width:175px;height:175px}.about-copy h2{font-size:39px}.principles{gap:14px}.cta{padding:72px 0}.cta-panel{padding:38px 24px}.cta-panel h2{font-size:43px}.footer-top{align-items:flex-start;flex-direction:column}.scroll-cue{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-
-    <!-- ===== ФОН ===== -->
-    <div class="animated-bg">
-        <div class="orb"></div>
-        <div class="orb"></div>
-        <div class="orb"></div>
-    </div>
-
-    <!-- ===== ШАПКА ===== -->
-    <header>
-        <div class="container header-content">
-            <a href="#" class="logo">
-                <img src="https://i.ibb.co/1G0yvy1B/file-00000000a2507243b7e45f572fc19aaf.png" alt="Kurush Digital">
-                <span class="logo-text"><span>Kurush</span> Digital</span>
-            </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Меню">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#services">Услуги</a></li>
-                <li><a href="#portfolio">Портфолио</a></li>
-                <li><a href="https://t.me/kurush_digital" target="_blank" class="nav-cta">Обсудить проект</a></li>
-            </ul>
-        </div>
-    </header>
-
-    <!-- ===== ГЕРОЙ ===== -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <span class="hero-badge">Цифровая студия</span>
-                <h1>
-                    Собираем <span class="highlight">цифровой продукт</span><br>
-                    для вашего бизнеса
-                </h1>
-                <p>
-                    От идеи до автоматизации. Создаём сайты, приложения, боты и системы, которые работают на результат.
-                </p>
-                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-                    <a href="https://t.me/kurush_digital" target="_blank" class="btn-primary">
-                        <i class="fab fa-telegram-plane"></i> Обсудить проект
-                    </a>
-                    <a href="#portfolio" class="btn-secondary">
-                        <i class="fas fa-arrow-right"></i> Наши работы
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== АНИМАЦИЯ ПРИ СКРОЛЛЕ ===== -->
-    <section class="scroll-section" id="process">
-        <div class="container">
-
-            <!-- Шаг 1 -->
-            <div class="scroll-step" data-step="0">
-                <div class="icon"><i class="fas fa-puzzle-piece"></i></div>
-                <h2>Ваш бизнес — это пазл</h2>
-                <p>Идея, клиенты, процессы, учёт, поддержка. Всё это нужно собрать в единую систему.</p>
-            </div>
-
-            <!-- Шаг 2 -->
-            <div class="scroll-step" data-step="1">
-                <div class="icon"><i class="fas fa-code"></i></div>
-                <h2>Мы собираем всё воедино</h2>
-                <p>Разрабатываем решения, которые соединяют все части вашего бизнеса.</p>
-                <div class="elements">
-                    <span class="el"><i class="fas fa-globe"></i> Сайты</span>
-                    <span class="el"><i class="fas fa-mobile-alt"></i> Приложения</span>
-                    <span class="el"><i class="fab fa-telegram"></i> Боты</span>
-                    <span class="el"><i class="fas fa-chart-line"></i> Автоматизация</span>
-                </div>
-            </div>
-
-            <!-- Шаг 3 -->
-            <div class="scroll-step" data-step="2">
-                <div class="icon"><i class="fas fa-rocket"></i></div>
-                <h2>Готовый цифровой продукт</h2>
-                <p>Результат — это не просто код. Это работающая система, которая приносит прибыль.</p>
-                <div style="margin-top: 30px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-                    <span style="display: inline-block; background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: 60px; padding: 12px 28px; font-weight: 600; font-size: 18px;">
-                        <i class="fas fa-check-circle" style="color: var(--green); margin-right: 10px;"></i>
-                        Готово
-                    </span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ===== УСЛУГИ ===== -->
-    <section class="section" id="services" style="padding: 60px 0;">
-        <div class="container">
-            <h2 style="text-align: center; font-size: 32px; font-weight: 700; margin-bottom: 12px;">
-                Что мы создаём
-            </h2>
-            <p style="text-align: center; color: var(--text-secondary); font-size: 18px; max-width: 500px; margin: 0 auto 40px;">
-                Полный цикл разработки — от идеи до поддержки
-            </p>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="icon"><i class="fas fa-code"></i></div>
-                    <h4>Создание сайтов</h4>
-                    <p>От лендингов до интернет-магазинов. Быстро, адаптивно, современно.</p>
-                </div>
-                <div class="service-card">
-                    <div class="icon"><i class="fas fa-paint-brush"></i></div>
-                    <h4>Брендинг</h4>
-                    <p>Айдентика, которая делает бизнес узнаваемым с первого взгляда.</p>
-                </div>
-                <div class="service-card">
-                    <div class="icon"><i class="fas fa-chart-line"></i></div>
-                    <h4>Автоматизация учёта</h4>
-                    <p>Прозрачные системы для управления бизнесом без лишней рутины.</p>
-                </div>
-                <div class="service-card">
-                    <div class="icon"><i class="fas fa-mobile-alt"></i></div>
-                    <h4>Мобильные приложения</h4>
-                    <p>Нативные и кросс-платформенные приложения для Android и iOS.</p>
-                </div>
-                <div class="service-card">
-                    <div class="icon"><i class="fas fa-utensils"></i></div>
-                    <h4>Системы для ресторанов</h4>
-                    <p>Онлайн-меню, приём заказов, управление залами и доставкой.</p>
-                </div>
-                <div class="service-card">
-                    <div class="icon"><i class="fab fa-telegram"></i></div>
-                    <h4>Telegram-боты</h4>
-                    <p>Боты для продаж, консультаций и автоматизации общения 24/7.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== ПОРТФОЛИО ===== -->
-    <section class="section" id="portfolio" style="padding: 60px 0;">
-        <div class="container">
-            <h2 style="text-align: center; font-size: 32px; font-weight: 700; margin-bottom: 12px;">
-                Наши проекты
-            </h2>
-            <p style="text-align: center; color: var(--text-secondary); font-size: 18px; max-width: 500px; margin: 0 auto 40px;">
-                Реальные кейсы, которые меняют бизнес
-            </p>
-            <div class="portfolio-grid">
-
-                <!-- Флагман -->
-                <div class="portfolio-card featured">
-                    <div class="card-body">
-                        <span class="badge">🌟 Флагман</span>
-                        <h3>Радиохои Тоҷикистон</h3>
-                        <p>Агрегатор всех радиостанций Таджикистана. Единый интерфейс для прослушивания. Приложение в Google Play.</p>
-                        <div class="tech">
-                            <span>WebView</span>
-                            <span>PWA</span>
-                            <span>Android</span>
-                            <span>React Native</span>
-                        </div>
-                        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-                            <a href="#" class="card-link green">🌐 Открыть сайт</a>
-                            <a href="#" class="card-link">📱 Скачать в Google Play</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Isfara FM -->
-                <div class="portfolio-card">
-                    <div class="card-body">
-                        <span class="badge">Радио</span>
-                        <h3>Isfara FM</h3>
-                        <p>Радио приложение с потоковым вещанием и интеграцией социальных сетей.</p>
-                        <div class="tech"><span>HTML/CSS</span><span>JavaScript</span><span>Web Audio</span></div>
-                        <a href="#" class="card-link">Подробнее →</a>
-                    </div>
-                </div>
-
-                <!-- Abricoss.ru -->
-                <div class="portfolio-card">
-                    <div class="card-body">
-                        <span class="badge">E-commerce</span>
-                        <h3>Abricoss.ru</h3>
-                        <p>Интернет-магазин премиальных орехов и сухофруктов с современным дизайном.</p>
-                        <div class="tech"><span>React</span><span>Node.js</span><span>Stripe</span></div>
-                        <a href="#" class="card-link">Перейти →</a>
-                    </div>
-                </div>
-
-                <!-- Frutoss.ru -->
-                <div class="portfolio-card">
-                    <div class="card-body">
-                        <span class="badge">E-commerce</span>
-                        <h3>Frutoss.ru</h3>
-                        <p>Онлайн-магазин с современным дизайном и продуманной логистикой.</p>
-                        <div class="tech"><span>Next.js</span><span>MongoDB</span><span>PayPal</span></div>
-                        <a href="#" class="card-link">Перейти →</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== CTA ===== -->
-    <div class="container">
-        <div class="cta-block">
-            <h2>Готовы собрать свой цифровой продукт?</h2>
-            <p>Напишите нам — мы всегда на связи и готовы помочь с реализацией вашей идеи.</p>
-            <a href="https://t.me/kurush_digital" target="_blank" class="btn-primary">
-                <i class="fab fa-telegram-plane"></i> Написать в Telegram
-            </a>
-        </div>
-    </div>
-
-    <!-- ===== ФУТЕР ===== -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <img src="https://i.ibb.co/1G0yvy1B/file-00000000a2507243b7e45f572fc19aaf.png" alt="Kurush Digital">
-                    <span>Kurush Digital</span>
-                </div>
-                <div class="footer-social">
-                    <a href="https://t.me/kurush_digital" target="_blank" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
-                    <a href="https://instagram.com/kurush_digital" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="tel:+992780650044" class="phone"><i class="fas fa-phone"></i> +992 78 065 00 44</a>
-                </div>
-            </div>
-            <div class="footer-copy">
-                <p>© 2026 Kurush Digital. Все права защищены.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ===== СКРИПТЫ ===== -->
-    <script>
-        // ===== МЕНЮ =====
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-        });
-
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-            });
-        });
-
-        // ===== АНИМАЦИЯ ПРИ СКРОЛЛЕ =====
-        const steps = document.querySelectorAll('.scroll-step');
-
-        function checkVisibility() {
-            const windowHeight = window.innerHeight;
-            const triggerPoint = windowHeight * 0.7;
-
-            steps.forEach(step => {
-                const top = step.getBoundingClientRect().top;
-                if (top < triggerPoint) {
-                    step.classList.add('visible');
-                }
-            });
-        }
-
-        window.addEventListener('scroll', checkVisibility);
-        window.addEventListener('load', checkVisibility);
-
-        // ===== ПЛАВНЫЙ СКРОЛЛ =====
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                const target = document.querySelector(targetId);
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-    </script>
-
-</body>
-</html>
+<div class="noise"></div><div class="ambient"></div>
+<header><div class="container nav">
+<a class="brand" href="#top"><img src="assets/kurush-mark.png" alt=""><div>KURUSH<span>.</span></div></a>
+<nav class="navlinks" id="navlinks">
+<a href="#services" data-i18n="navServices">Услуги</a><a href="#work" data-i18n="navWork">Проекты</a><a href="#about" data-i18n="navAbout">О студии</a><a href="#contact" data-i18n="navContact">Контакты</a>
+</nav>
+<div class="navright"><div class="lang" aria-label="Language"><button class="active" data-lang="ru">RU</button><button data-lang="tj">TJ</button></div><a class="nav-cta" href="https://t.me/kurush_digital" target="_blank" rel="noopener" data-i18n="navCta">Обсудить проект ↗</a><button class="menu" id="menu" aria-label="Открыть меню">☰</button></div>
+</div></header>
+<main id="top">
+<section class="hero"><div class="container hero-grid">
+<div class="hero-copy-wrap reveal">
+<div class="eyebrow" data-i18n="eyebrow">DIGITAL STUDIO · ISFARA</div>
+<h1 data-i18n-html="heroTitle">Идеи становятся<br><em>цифровыми</em><br>продуктами.</h1>
+<p class="hero-copy" data-i18n="heroText">Разрабатываем сайты, мобильные приложения и цифровые инструменты, которые помогают бизнесу работать эффективнее.</p>
+<div class="hero-actions"><a class="button" href="https://t.me/kurush_digital" target="_blank" rel="noopener" data-i18n="heroButton">Обсудить проект <span>↗</span></a><a class="button-outline" href="#work" data-i18n="heroSecondary">Смотреть проекты ↓</a></div>
+<div class="hero-meta"><div class="meta-item"><small data-i18n="meta1label">НАПРАВЛЕНИЕ</small><strong data-i18n="meta1">Design & Development</strong></div><div class="meta-item"><small data-i18n="meta2label">ЛОКАЦИЯ</small><strong>Isfara · Tajikistan</strong></div></div>
+</div>
+<div class="hero-art reveal"><div class="art-ring"></div><div class="logo-stage"><img src="assets/kurush-mark.png" alt="Kurush Digital symbol"></div><div class="orbit one"><b>01</b> / DESIGN</div><div class="orbit two"><b>02</b> / DEVELOP</div><div class="orbit three">DIGITAL CRAFT · EST. KURUSH</div></div>
+</div><div class="scroll-cue" data-i18n="scroll">ЛИСТАЙТЕ ВНИЗ</div></section>
+<section class="section services" id="services"><div class="container">
+<div class="section-head reveal"><div><div class="section-kicker" data-i18n="servicesKicker">ЧТО МЫ ДЕЛАЕМ</div><h2 data-i18n-html="servicesTitle">Цифровые решения<br>для реальных задач.</h2></div><p class="section-intro" data-i18n="servicesIntro">От первого прототипа до готового продукта. Подбираем технологию под задачу, а не наоборот.</p></div>
+<div class="service-grid">
+<article class="service reveal"><span class="service-num">01 / WEB</span><div class="service-icon">↗</div><h3 data-i18n="s1t">Веб-сайты</h3><p data-i18n="s1p">Корпоративные сайты, лендинги и интернет-магазины с продуманным пользовательским опытом.</p><span class="service-arrow">↗</span></article>
+<article class="service reveal"><span class="service-num">02 / MOBILE</span><div class="service-icon">▣</div><h3 data-i18n="s2t">Мобильные приложения</h3><p data-i18n="s2p">Android-приложения и удобные мобильные интерфейсы для клиентов и команд.</p><span class="service-arrow">↗</span></article>
+<article class="service reveal"><span class="service-num">03 / TELEGRAM</span><div class="service-icon">⌁</div><h3 data-i18n="s3t">Telegram-боты</h3><p data-i18n="s3p">Боты для заявок, заказов, уведомлений и автоматизации общения с клиентами.</p><span class="service-arrow">↗</span></article>
+<article class="service reveal"><span class="service-num">04 / SYSTEMS</span><div class="service-icon">⌘</div><h3 data-i18n="s4t">Автоматизация</h3><p data-i18n="s4p">Цифровые системы, которые упрощают процессы, учёт и управление бизнесом.</p><span class="service-arrow">↗</span></article>
+<article class="service reveal"><span class="service-num">05 / FOOD TECH</span><div class="service-icon">◈</div><h3 data-i18n="s5t">Решения для ресторанов</h3><p data-i18n="s5p">Онлайн-меню, приём заказов и инструменты для ресторанов и доставки.</p><span class="service-arrow">↗</span></article>
+<article class="service reveal"><span class="service-num">06 / BRAND</span><div class="service-icon">✳</div><h3 data-i18n="s6t">Дизайн и айдентика</h3><p data-i18n="s6p">Визуальные системы и интерфейсы, которые помогают бренду быть узнаваемым.</p><span class="service-arrow">↗</span></article>
+</div></div></section>
+<section class="section portfolio" id="work"><div class="container">
+<div class="portfolio-top reveal"><div><div class="section-kicker" data-i18n="workKicker">ИЗБРАННЫЕ ПРОЕКТЫ</div><h2 data-i18n-html="workTitle">Создаём. Запускаем.<br><em style="color:var(--lime)">Развиваем.</em></h2></div><p class="section-intro" data-i18n="workIntro">Несколько цифровых продуктов и решений, над которыми мы работали.</p></div>
+<div class="portfolio-grid">
+<article class="project wide reveal"><div class="project-visual peshras-visual"><div class="phone"><div class="phone-brand">PESHRAS</div><div class="phone-hero" data-i18n="peshrasMock">Вкусное рядом.<br>Заказывайте легко.</div><div class="phone-row"></div><div class="phone-row"></div><div class="phone-row"></div></div></div><div class="project-copy"><div class="project-label">01 / FOOD DELIVERY · ISFARA</div><h3>PESHRAS</h3><p data-i18n="peshrasDesc">Платформа доставки еды: клиентское приложение, приложение курьера и цифровая система обработки заказов.</p><a class="project-link" href="https://peshras.online/" target="_blank" rel="noopener"><span data-i18n="openProject">Открыть проект</span><span>↗</span></a></div></article>
+<article class="project reveal"><div class="project-visual radio-visual"><div class="radio-disc"></div><div class="radio-center">♫</div></div><div class="project-copy"><div class="project-label">02 / MOBILE · AUDIO</div><h3 data-i18n="radioTitle">Радиохои Тоҷикистон</h3><p data-i18n="radioDesc">Мобильное приложение, объединяющее радиостанции Таджикистана.</p><a class="project-link" href="#contact"><span data-i18n="projectDetails">Обсудить похожий проект</span><span>↗</span></a></div></article>
+<article class="project reveal"><div class="project-visual shop-visual"><div class="shop-stack"><div class="shop-box"></div><div class="shop-box"></div></div></div><div class="project-copy"><div class="project-label">03 / E-COMMERCE</div><h3>Abricoss · Frutoss</h3><p data-i18n="shopsDesc">Цифровые витрины для онлайн-торговли и представления продуктовых брендов.</p><a class="project-link" href="#contact"><span data-i18n="projectDetails">Обсудить похожий проект</span><span>↗</span></a></div></article>
+</div><p style="font-size:10px;color:#6f786f;margin-top:16px" data-i18n="mockNote">* Визуальные превью проектов временные и будут заменены реальными скриншотами.</p>
+</div></section>
+<section class="section about" id="about"><div class="container about-grid">
+<div class="about-emblem reveal"><img src="assets/kurush-mark.png" alt="Знак Kurush Digital"></div>
+<div class="about-copy reveal"><div class="section-kicker" data-i18n="aboutKicker">О KURUSH DIGITAL</div><h2 data-i18n-html="aboutTitle">Технологии должны<br><em style="color:var(--lime)">решать задачи.</em></h2><p data-i18n="aboutText">Kurush Digital — цифровая студия из Исфары. Мы проектируем и разрабатываем цифровые продукты для бизнеса: от сайтов и мобильных приложений до автоматизации повседневных процессов. Вникаем в задачу, предлагаем понятное решение и доводим его до запуска.</p>
+<div class="principles"><div class="principle"><strong data-i18n="p1t">Понимаем задачу</strong><small data-i18n="p1p">Начинаем с потребности бизнеса.</small></div><div class="principle"><strong data-i18n="p2t">Думаем о людях</strong><small data-i18n="p2p">Создаём удобные интерфейсы.</small></div><div class="principle"><strong data-i18n="p3t">Делаем по делу</strong><small data-i18n="p3p">Без лишней сложности и функций.</small></div><div class="principle"><strong data-i18n="p4t">Поддерживаем</strong><small data-i18n="p4p">Помогаем после запуска продукта.</small></div></div></div>
+</div></section>
+<section class="cta" id="contact"><div class="container"><div class="cta-panel reveal"><div class="section-kicker" data-i18n="contactKicker">ЕСТЬ ИДЕЯ?</div><h2 data-i18n-html="contactTitle">Давайте превратим её<br>в <em style="color:var(--lime)">цифровой продукт.</em></h2><p data-i18n="contactText">Расскажите о задаче — обсудим возможные решения, сроки и следующий шаг.</p><a class="button" href="https://t.me/kurush_digital" target="_blank" rel="noopener">Telegram <span>↗</span></a></div></div></section>
+</main>
+<footer><div class="container"><div class="footer-top"><a class="brand" href="#top"><img src="assets/kurush-mark.png" alt=""><div>KURUSH<span>.</span></div></a><div class="socials"><a href="https://t.me/kurush_digital" target="_blank" rel="noopener" aria-label="Telegram">TG</a><a href="https://instagram.com/kurush_digital" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="tel:+992780650044" aria-label="Phone">☎</a></div></div><div class="footer-note">© <span id="year"></span> KURUSH DIGITAL · ISFARA, TAJIKISTAN</div></div></footer>
+<script>
+const translations={
+ru:{
+navServices:"Услуги",navWork:"Проекты",navAbout:"О студии",navContact:"Контакты",navCta:"Обсудить проект ↗",eyebrow:"DIGITAL STUDIO · ISFARA",
+heroTitle:"Идеи становятся<br><em>цифровыми</em><br>продуктами.",heroText:"Разрабатываем сайты, мобильные приложения и цифровые инструменты, которые помогают бизнесу работать эффективнее.",heroButton:"Обсудить проект",heroSecondary:"Смотреть проекты ↓",meta1label:"НАПРАВЛЕНИЕ",meta1:"Design & Development",meta2label:"ЛОКАЦИЯ",scroll:"ЛИСТАЙТЕ ВНИЗ",
+servicesKicker:"ЧТО МЫ ДЕЛАЕМ",servicesTitle:"Цифровые решения<br>для реальных задач.",servicesIntro:"От первого прототипа до готового продукта. Подбираем технологию под задачу, а не наоборот.",
+s1t:"Веб-сайты",s1p:"Корпоративные сайты, лендинги и интернет-магазины с продуманным пользовательским опытом.",s2t:"Мобильные приложения",s2p:"Android-приложения и удобные мобильные интерфейсы для клиентов и команд.",s3t:"Telegram-боты",s3p:"Боты для заявок, заказов, уведомлений и автоматизации общения с клиентами.",s4t:"Автоматизация",s4p:"Цифровые системы, которые упрощают процессы, учёт и управление бизнесом.",s5t:"Решения для ресторанов",s5p:"Онлайн-меню, приём заказов и инструменты для ресторанов и доставки.",s6t:"Дизайн и айдентика",s6p:"Визуальные системы и интерфейсы, которые помогают бренду быть узнаваемым.",
+workKicker:"ИЗБРАННЫЕ ПРОЕКТЫ",workTitle:"Создаём. Запускаем.<br><em style='color:var(--lime)'>Развиваем.</em>",workIntro:"Несколько цифровых продуктов и решений, над которыми мы работали.",peshrasMock:"Вкусное рядом.<br>Заказывайте легко.",peshrasDesc:"Платформа доставки еды: клиентское приложение, приложение курьера и цифровая система обработки заказов.",openProject:"Открыть проект",radioTitle:"Радиохои Тоҷикистон",radioDesc:"Мобильное приложение, объединяющее радиостанции Таджикистана.",projectDetails:"Обсудить похожий проект",shopsDesc:"Цифровые витрины для онлайн-торговли и представления продуктовых брендов.",mockNote:"* Визуальные превью проектов временные и будут заменены реальными скриншотами.",
+aboutKicker:"О KURUSH DIGITAL",aboutTitle:"Технологии должны<br><em style='color:var(--lime)'>решать задачи.</em>",aboutText:"Kurush Digital — цифровая студия из Исфары. Мы проектируем и разрабатываем цифровые продукты для бизнеса: от сайтов и мобильных приложений до автоматизации повседневных процессов. Вникаем в задачу, предлагаем понятное решение и доводим его до запуска.",p1t:"Понимаем задачу",p1p:"Начинаем с потребности бизнеса.",p2t:"Думаем о людях",p2p:"Создаём удобные интерфейсы.",p3t:"Делаем по делу",p3p:"Без лишней сложности и функций.",p4t:"Поддерживаем",p4p:"Помогаем после запуска продукта.",
+contactKicker:"ЕСТЬ ИДЕЯ?",contactTitle:"Давайте превратим её<br>в <em style='color:var(--lime)'>цифровой продукт.</em>",contactText:"Расскажите о задаче — обсудим возможные решения, сроки и следующий шаг."
+},
+tj:{
+navServices:"Хизматрасониҳо",navWork:"Лоиҳаҳо",navAbout:"Дар бораи мо",navContact:"Тамос",navCta:"Лоиҳаро муҳокима мекунем ↗",eyebrow:"СТУДИЯИ РАҚАМӢ · ИСФАРА",
+heroTitle:"Ғояҳо ба<br><em>маҳсулоти рақамӣ</em><br>табдил меёбанд.",heroText:"Мо сомонаҳо, барномаҳои мобилӣ ва воситаҳои рақамиро месозем, ки ба самаранокии кори тиҷорат мусоидат мекунанд.",heroButton:"Лоиҳаро муҳокима мекунем",heroSecondary:"Дидани лоиҳаҳо ↓",meta1label:"САМТ",meta1:"Тарроҳӣ ва таҳия",meta2label:"ҶОЙГИРШАВӢ",scroll:"БА ПОЁН",
+servicesKicker:"МО ЧӢ МЕСОЗЕМ",servicesTitle:"Қарорҳои рақамӣ<br>барои масъалаҳои воқеӣ.",servicesIntro:"Аз намунаи аввал то маҳсулоти омода. Технологияро мувофиқи вазифа интихоб мекунем.",
+s1t:"Сомонаҳо",s1p:"Сомонаҳои ширкатӣ, саҳифаҳои фурӯш ва мағозаҳои интернетӣ бо таҷрибаи қулай.",s2t:"Барномаҳои мобилӣ",s2p:"Барномаҳои Android ва интерфейсҳои мобилӣ барои муштариён ва гурӯҳҳо.",s3t:"Ботҳои Telegram",s3p:"Ботҳо барои дархост, фармоиш, огоҳинома ва автоматизатсияи муошират.",s4t:"Автоматизатсия",s4p:"Системаҳои рақамӣ барои осон кардани равандҳо, ҳисобдорӣ ва идоракунӣ.",s5t:"Қарорҳо барои тарабхонаҳо",s5p:"Менюи онлайн, қабули фармоиш ва воситаҳо барои тарабхонаҳо ва расонидан.",s6t:"Дизайн ва ҳувияти бренд",s6p:"Системаҳои визуалӣ ва интерфейсҳое, ки брендро шинохташаванда мекунанд.",
+workKicker:"ЛОИҲАҲОИ ИНТИХОБШУДА",workTitle:"Месозем. Ба кор медарорем.<br><em style='color:var(--lime)'>Рушд медиҳем.</em>",workIntro:"Якчанд маҳсулот ва қарорҳои рақамӣ, ки мо рӯи онҳо кор кардаем.",peshrasMock:"Хӯроки болаззат наздик аст.<br>Осон фармоиш диҳед.",peshrasDesc:"Платформаи расонидани хӯрок: барномаи муштарӣ, барномаи курьер ва системаи рақамии коркарди фармоишҳо.",openProject:"Кушодани лоиҳа",radioTitle:"Радиохои Тоҷикистон",radioDesc:"Барномаи мобилӣ бо радиостансияҳои Тоҷикистон.",projectDetails:"Муҳокимаи лоиҳаи монанд",shopsDesc:"Мағозаҳои рақамӣ барои савдои онлайн ва муаррифии брендҳои маҳсулот.",mockNote:"* Намунаҳои визуалӣ муваққатӣ буда, баъдтар бо скриншотҳои воқеӣ иваз мешаванд.",
+aboutKicker:"ДАР БОРАИ KURUSH DIGITAL",aboutTitle:"Технологияҳо бояд<br><em style='color:var(--lime)'>масъалаҳоро ҳал кунанд.</em>",aboutText:"Kurush Digital — студияи рақамӣ аз Исфара. Мо маҳсулоти рақамиро барои тиҷорат тарҳрезӣ ва таҳия мекунем: аз сомонаҳо ва барномаҳои мобилӣ то автоматизатсияи равандҳои ҳаррӯза. Вазифаро меомӯзем, роҳи ҳалли фаҳмо пешниҳод мекунем ва онро то оғози кор мерасонем.",p1t:"Вазифаро мефаҳмем",p1p:"Аз эҳтиёҷи тиҷорат оғоз мекунем.",p2t:"Дар бораи одамон фикр мекунем",p2p:"Интерфейсҳои қулай месозем.",p3t:"Ба мақсад кор мекунем",p3p:"Бе мураккабӣ ва вазифаҳои нолозим.",p4t:"Дастгирӣ мекунем",p4p:"Пас аз оғози маҳсулот ҳам кӯмак мерасонем.",
+contactKicker:"ҒОЯ ДОРЕД?",contactTitle:"Биёед онро ба<br><em style='color:var(--lime)'>маҳсулоти рақамӣ</em> табдил диҳем.",contactText:"Дар бораи вазифа нақл кунед — роҳҳои ҳал, муҳлат ва қадами минбаъдаро муҳокима мекунем."
+}};
+function setLanguage(lang){const dict=translations[lang]||translations.ru;document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.textContent=dict[key]});document.querySelectorAll("[data-i18n-html]").forEach(el=>{const key=el.dataset.i18nHtml;if(dict[key])el.innerHTML=dict[key]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));localStorage.setItem("kurush-lang",lang)}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
+setLanguage(localStorage.getItem("kurush-lang")||"ru");
+const menu=document.getElementById("menu"),nav=document.getElementById("navlinks");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body></html>
